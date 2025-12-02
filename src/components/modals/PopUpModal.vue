@@ -1,25 +1,20 @@
 <template>
     <div>
-        <div class="modal show d-block" tabindex="-1">
+        <div class="modal show d-block bg-dark-subtle" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h3 class="modal-title">Delete Account</h3>
+                        <h3 class="modal-title">{{ title }}</h3>
                     </div>
                     <div class="modal-body">
-                        <p>{{ content }}</p>
                         <slot>
-
-                        </slot>
-                        <slot name="noted">
-
+                            
                         </slot>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
                             @click="btnCancel()">Cancel</button>
-                        <button type="button" class="btn btn-danger"
-                        @click="btnDelete()">Confirm</button>
+                        <button type="button" class="btn btn-success" @click="btnDelete()">Register</button>
                     </div>
                 </div>
             </div>
@@ -30,7 +25,8 @@
 export default {
     name: "PopUpModal",
     props: {
-        content: ""
+        title: "",
+        data: [],
     },
     methods: {
         btnCancel() {
@@ -38,7 +34,12 @@ export default {
         },
         btnDelete() {
             this.$emit('delete')
+
+        },
+    },
+    data() {
+        return {
         }
-    }
+    },
 };
 </script>
